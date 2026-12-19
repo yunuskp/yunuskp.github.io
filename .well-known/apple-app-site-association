@@ -1,0 +1,12 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["B79NG6JX9A.com.yunuskaynarpinar.oku"],
+        "components": [
+          { "/": "/oku/h/*", "comment": "Oku Dua Halkası davet bağlantıları" }
+        ]
+      }
+    ]
+  }
+}

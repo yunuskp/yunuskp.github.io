@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dua Halkası'na davetlisin · Oku</title>
+<meta name="description" content="Birlikte okuyalım, birlikte tamamlayalım. Oku uygulamasında Dua Halkası'na katıl.">
+<meta property="og:title" content="Dua Halkası'na davetlisin">
+<meta property="og:description" content="Birlikte okuyalım, birlikte tamamlayalım. Katılmak için dokun.">
+<meta property="og:image" content="https://yunuskp.github.io/oku/h/oku-icon.png">
+<meta property="og:type" content="website">
+<meta name="robots" content="noindex">
+<meta name="apple-itunes-app" content="app-id=6826819538">
+<style>
+  :root { color-scheme: light; --green: #0f4a3a; --emerald: #1d7a5c; --gold: #a88033; --gold-light: #e0bf73; --ink: #20302a; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+         background: radial-gradient(circle at 50% 0%, #fffaf0 0%, #f5ecda 70%); color: var(--ink);
+         font: 17px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  main { width: 100%; max-width: 420px; padding: 40px 24px; text-align: center; }
+  img.icon { width: 96px; height: 96px; border-radius: 22px; box-shadow: 0 10px 30px rgba(15, 74, 58, .25); }
+  h1 { margin: 22px 0 6px; font: 700 34px/1.15 Didot, "Bodoni 72", Georgia, serif; color: var(--green); }
+  .sub { margin: 0 0 26px; color: rgba(32, 48, 42, .7); }
+  .card { background: rgba(255, 255, 255, .85); border: 1px solid rgba(168, 128, 51, .25); border-radius: 24px;
+          padding: 22px; box-shadow: 0 8px 24px rgba(0, 0, 0, .06); }
+  .label { font-size: 12px; font-weight: 700; letter-spacing: 2px; color: var(--gold); }
+  .code { margin: 6px 0 2px; font: 700 38px/1.2 ui-monospace, Menlo, monospace; letter-spacing: 6px; color: var(--green); }
+  .btn { display: block; margin-top: 14px; padding: 16px; border-radius: 999px; font-weight: 700; text-decoration: none; }
+  .primary { background: linear-gradient(90deg, var(--emerald), var(--green)); color: #fff; border: 1px solid rgba(224, 191, 115, .5); }
+  .secondary { background: #fff; color: var(--green); border: 1px solid rgba(168, 128, 51, .5); }
+  ol { text-align: left; margin: 22px 0 0; padding-left: 22px; color: rgba(32, 48, 42, .8); font-size: 15px; }
+  li { margin-bottom: 6px; }
+  footer { margin-top: 26px; font-size: 13px; color: rgba(32, 48, 42, .5); }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <img class="icon" src="oku-icon.png" alt="Oku">
+  <h1>Dua Halkası'na davetlisin</h1>
+  <p class="sub">Birlikte okuyalım, birlikte tamamlayalım.</p>
+
+  <div class="card">
+    <div id="with-code" class="hidden">
+      <div class="label">HALKA KODU</div>
+      <div class="code" id="code"></div>
+      <a class="btn primary" id="open" href="#">Uygulamada Aç</a>
+    </div>
+    <a class="btn secondary" href="https://apps.apple.com/app/id6826819538">App Store'dan İndir</a>
+    <ol>
+      <li>Oku uygulaması yüklüyse “Uygulamada Aç”a dokun.</li>
+      <li>Yüklü değilse önce App Store'dan indir.</li>
+      <li>Sonra uygulamada <b>Dua Halkası › Kodla Katıl</b>'a bu kodu yaz.</li>
+    </ol>
+  </div>
+
+  <footer>Oku · Kur'an, hadis ve namaz vakitleri</footer>
+</main>
+<script>
+  // Kod yalnız bu sayfada gösterilir; sayfa hiçbir yere bilgi göndermez.
+  var code = (new URLSearchParams(location.search).get("k") || "").toUpperCase();
+  if (/^[A-Z2-9]{6}$/.test(code)) {
+    document.getElementById("code").textContent = code;
+    document.getElementById("open").href = "oku://halka?k=" + code;
+    document.getElementById("with-code").classList.remove("hidden");
+  }
+</script>
+</body>
+</html>
