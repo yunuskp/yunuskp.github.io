@@ -31,6 +31,7 @@
   ol { text-align: left; margin: 22px 0 0; padding-left: 22px; color: rgba(32, 48, 42, .8); font-size: 15px; }
   li { margin-bottom: 6px; }
   footer { margin-top: 26px; font-size: 13px; color: rgba(32, 48, 42, .5); }
+  .small { display: block; margin-top: 16px; font-size: 15px; font-weight: 600; color: var(--green); text-decoration: none; }
   .hidden { display: none; }
 </style>
 </head>
@@ -44,14 +45,14 @@
     <div id="with-code" class="hidden">
       <div class="label">HALKA KODU</div>
       <div class="code" id="code"></div>
-      <a class="btn primary" id="open" href="#">Uygulamada Aç</a>
     </div>
-    <a class="btn secondary" href="https://apps.apple.com/app/id6826819538">App Store'dan İndir</a>
+    <a class="btn primary" href="https://apps.apple.com/app/id6826819538">Oku'yu App Store'dan İndir</a>
     <ol>
-      <li>Oku uygulaması yüklüyse “Uygulamada Aç”a dokun.</li>
-      <li>Yüklü değilse önce App Store'dan indir.</li>
-      <li>Sonra uygulamada <b>Dua Halkası › Kodla Katıl</b>'a bu kodu yaz.</li>
+      <li>Oku'yu App Store'dan indir (ücretsiz).</li>
+      <li>Uygulamada <b>Dua Halkası › Kodla Katıl</b>'a yukarıdaki kodu yaz.</li>
+      <li>Ya da indirdikten sonra bu sayfaya dönüp aşağıdaki bağlantıya dokun.</li>
     </ol>
+    <a class="small hidden" id="open" href="#">Oku yüklü mü? Halkayı uygulamada aç ›</a>
   </div>
 
   <footer>Oku · Kur'an, hadis ve namaz vakitleri</footer>
@@ -62,6 +63,7 @@
   if (/^[A-Z2-9]{6}$/.test(code)) {
     document.getElementById("code").textContent = code;
     document.getElementById("open").href = "oku://halka?k=" + code;
+    document.getElementById("open").classList.remove("hidden");
     document.getElementById("with-code").classList.remove("hidden");
   }
 </script>
